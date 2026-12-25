@@ -15,17 +15,13 @@ int main(void)
     //ac = add_AssetCollection(ac,"asset/boop.mp3");
     //ac = add_AssetCollection(ac,"asset/wafb_fill_acoustic.mp3");
     //save_AssetCollection("test.asset",ac);
-    // ac = load_AssetCollection("test.asset");
     // Wave* w = getWave_AssetCollection(ac,0);
 
     // printf("valid %d",IsWaveValid(*w));
     // printf("\n\n count : %u",ac->swaves->count);
     // printf("\n\n %u %u %u",w->frameCount,w->sampleRate,w->sampleSize);
 
-    //struct ImageCollection* ic = init_ImageCollection();
-    //ic = add_ImageCollection(ic,"asset/comand_ship.png");
     //ac = add_AssetCollection(ac,"asset/comand_ship.png");
-    //printf("\n--- %u",ac->simages->count);
     //save_AssetCollection("test.asset",ac);
     ac = load_AssetCollection("test.asset");
     Texture2D t = getTexture_AssetCollection(ac,0);

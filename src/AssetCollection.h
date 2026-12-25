@@ -4,7 +4,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-// wav mp3 asset collection
 struct WaveCollection 
 {
     Wave *waves;
@@ -36,7 +35,3 @@ Texture2D getTexture_AssetCollection(struct AssetCollection* ac,unsigned int id)
 bool save_AssetCollection(const char* path,struct AssetCollection* ac);
 struct AssetCollection* load_AssetCollection(const char* path);
 void unload_AssetCollection(struct AssetCollection* ac);
-
-// Structure pour regrouper plusieurs Wave
-
-

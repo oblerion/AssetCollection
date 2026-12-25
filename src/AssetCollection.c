@@ -194,6 +194,9 @@ void unload_WaveCollection(struct WaveCollection *collection)
     }
 }
 
+// ---
+// initialisation de la collection d'image
+// ---
 struct ImageCollection* init_ImageCollection()
 {
     struct ImageCollection* ic = (struct ImageCollection*)RL_MALLOC(sizeof(struct ImageCollection));
@@ -205,6 +208,9 @@ struct ImageCollection* init_ImageCollection()
     return ic;
 }
 
+// ---
+// ajout d'une image dans la collection d'image
+// ---
 struct ImageCollection* add_ImageCollection(struct ImageCollection* pic, const char* file)
 {
     if(pic != NULL)
@@ -228,6 +234,9 @@ struct header_image{
     int data_lenght;
 };
 
+// ---
+// Écriture d’une collection d'image dans un fichier binaire
+// ---
 bool save_ImageCollection(FILE* fic, const struct ImageCollection* pic)
 {
     if(fic != NULL)
@@ -252,7 +261,6 @@ bool save_ImageCollection(FILE* fic, const struct ImageCollection* pic)
                 
                 fwrite(compdata,compsize,1,fic);
                 RL_FREE(compdata);
-                //fwrite(img.data,hi.data_lenght,1,fic);
             }
             return true;
         }
@@ -260,6 +268,9 @@ bool save_ImageCollection(FILE* fic, const struct ImageCollection* pic)
     return false;
 }
 
+// ---
+// Lecture d’une collection d'image depuis un fichier binaire
+// ---
 struct ImageCollection* load_ImageCollection(FILE* fic,unsigned int count)
 {
     struct ImageCollection* si = init_ImageCollection();
@@ -294,6 +305,9 @@ struct ImageCollection* load_ImageCollection(FILE* fic,unsigned int count)
     return si;
 }
 
+// ---
+// Libération de la mémoire d’une collection
+// ---
 void unload_ImageCollection(struct ImageCollection* pic)
 {
     if(pic != NULL)
@@ -338,13 +352,15 @@ void unload_TextCollection(struct TextCollection* tc)
 
 }
 
-
 struct header_asset
 {
     unsigned int nb_wav;
     unsigned int nb_img;
 };
 
+// ---
+// initialisation de la collection d'asset
+// ---
 struct AssetCollection *init_AssetCollection()
 {
     struct AssetCollection* ac = (struct AssetCollection*)RL_MALLOC(sizeof(struct AssetCollection));
@@ -356,6 +372,9 @@ struct AssetCollection *init_AssetCollection()
     return ac;
 }
 
+// ---
+// ajout d'un asset dans la collection
+// ---
 struct AssetCollection *add_AssetCollection(struct AssetCollection *ac, const char *path)
 {
     const char* ext = GetFileExtension(path);
@@ -381,6 +400,9 @@ struct AssetCollection *add_AssetCollection(struct AssetCollection *ac, const ch
     return NULL;
 }
 
+// ---
+// récupèration d'une musique
+// ---
 Wave* getWave_AssetCollection(struct AssetCollection* ac, unsigned int id)
 {
     Wave* w = (Wave*)RL_MALLOC(sizeof(Wave));
@@ -392,6 +414,9 @@ Wave* getWave_AssetCollection(struct AssetCollection* ac, unsigned int id)
     return w;
 }
 
+// ---
+// récupèration d'une image
+// ---
 Texture2D getTexture_AssetCollection(struct AssetCollection* ac,unsigned int id)
 {
     Texture2D texture;
@@ -402,6 +427,9 @@ Texture2D getTexture_AssetCollection(struct AssetCollection* ac,unsigned int id)
     return texture;
 }
 
+// ---
+// Écriture de la collection d'asset dans un fichier binaire
+// ---
 bool save_AssetCollection(const char* path,struct AssetCollection* ac)
 {
     FILE* fic = fopen(path,"wb");
@@ -426,6 +454,9 @@ bool save_AssetCollection(const char* path,struct AssetCollection* ac)
 
 }
 
+// ---
+// Lecture de la collection d'asset depuis un fichier binaire
+// ---
 struct AssetCollection* load_AssetCollection(const char* path)
 {
     if(IsPathFile(path))
@@ -452,6 +483,9 @@ struct AssetCollection* load_AssetCollection(const char* path)
     return NULL;
 }
 
+// ---
+// Libération de la mémoire
+// ---
 void unload_AssetCollection(struct AssetCollection* ac)
 {
     if(ac != NULL)
