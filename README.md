@@ -1,4 +1,5 @@
-(github assetcollection)[https://github.com/oblerion/AssetCollection]
+[github assetcollection](https://github.com/oblerion/AssetCollection)
+
 # AssetCollection
 lib to package asset in one file, work with raylib
 
@@ -24,3 +25,5 @@ Wave* w = getWave_AssetCollection(ac,0);
 // unload
 unload_AssetCollection(ac);
 ```
+
+make by magnus oblerion
